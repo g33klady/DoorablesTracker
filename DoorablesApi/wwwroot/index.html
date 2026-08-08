@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doorables Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <h1>Doorables Tracker</h1>
+
+  <section id="create-section">
+    <h2>Add Item</h2>
+    <form id="create-form">
+      <label>
+        Name
+        <input type="text" id="field-name" required />
+      </label>
+      <label>
+        Nickname
+        <input type="text" id="field-nickname" required />
+      </label>
+      <label>
+        Container
+        <select id="field-container" required></select>
+      </label>
+      <label>
+        Rarity
+        <select id="field-rarity" required></select>
+      </label>
+      <label>
+        Series
+        <input type="number" id="field-series" required />
+      </label>
+      <label>
+        Picture
+        <input type="file" id="field-picture" accept="image/png, image/jpeg" />
+      </label>
+
+      <fieldset id="ownership-fieldset">
+        <legend>Ownership (optional)</legend>
+        <div id="ownership-rows"></div>
+        <button type="button" id="add-ownership-row">+ Add Person</button>
+      </fieldset>
+
+      <button type="submit">Add Item</button>
+    </form>
+    <p id="create-error" class="error"></p>
+  </section>
+
+  <section id="list-section">
+    <h2>Items</h2>
+    <button id="refresh-button">Refresh</button>
+    <table id="items-table">
+      <thead>
+        <tr>
+          <th>Picture</th>
+          <th>Name</th>
+          <th>Nickname</th>
+          <th>Container</th>
+          <th>Rarity</th>
+          <th>Series</th>
+        </tr>
+      </thead>
+      <tbody id="items-table-body"></tbody>
+    </table>
+  </section>
+
+  <section id="detail-section" hidden>
+    <h2>Item Detail</h2>
+    <button id="close-detail-button">Back to list</button>
+    <dl id="detail-fields"></dl>
+    <h3>Ownership</h3>
+    <ul id="detail-ownership"></ul>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
